@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Farewell 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+body{
+height:100vh;
+background: radial-gradient(circle at top,#0f0f0f,#000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* glowing background */
+.glow{
+position:absolute;
+width:300px;
+height:300px;
+background:#ff2e63;
+filter:blur(150px);
+top:10%;
+left:20%;
+animation:move 6s infinite alternate;
+}
+
+.glow2{
+position:absolute;
+width:300px;
+height:300px;
+background:#08d9d6;
+filter:blur(150px);
+bottom:10%;
+right:20%;
+animation:move 7s infinite alternate;
+}
+
+@keyframes move{
+from{transform:translateY(0px);}
+to{transform:translateY(50px);}
+}
+
+/* floating particles container */
+.particles{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:0;
+}
+
+.particles img{
+position:absolute;
+width:60px;
+height:60px;
+border-radius:50%;
+object-fit:cover;
+opacity:0.7;
+animation:floatUp linear infinite;
+border:2px solid rgba(255,255,255,0.3);
+}
+
+/* different particle positions */
+.particles img:nth-child(1){left:10%; animation-duration:12s;}
+.particles img:nth-child(2){left:25%; animation-duration:15s;}
+.particles img:nth-child(3){left:40%; animation-duration:10s;}
+.particles img:nth-child(4){left:60%; animation-duration:14s;}
+.particles img:nth-child(5){left:75%; animation-duration:11s;}
+.particles img:nth-child(6){left:85%; animation-duration:13s;}
+
+@keyframes floatUp{
+0%{
+bottom:-100px;
+transform:translateX(0px) scale(0.8);
+opacity:0;
+}
+20%{opacity:0.8;}
+100%{
+bottom:110%;
+transform:translateX(30px) scale(1.2);
+opacity:0;
+}
+}
+
+.card{
+width:90%;
+max-width:600px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:30px;
+text-align:center;
+box-shadow:0 0 20px rgba(255,255,255,0.1);
+animation:fadeIn 2s ease-in-out;
+position:relative;
+z-index:2;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1{
+font-size:32px;
+color:#ff2e63;
+margin-bottom:10px;
+text-shadow:0 0 10px #ff2e63;
+}
+
+.typing{
+font-size:18px;
+margin:10px 0 20px;
+color:#ddd;
+min-height:30px;
+}
+
+.main-photo{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #08d9d6;
+box-shadow:0 0 15px #08d9d6;
+margin-bottom:15px;
+}
+
+.details{
+font-size:16px;
+color:#ccc;
+line-height:1.5;
+}
+
+.btn{
+margin-top:20px;
+padding:10px 20px;
+background:#ff2e63;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+.card{
+width:95%;
+max-width:600px;
+margin:auto;
+}
+body{
+font-size:16px;
+}
+
+h1{
+font-size:clamp(22px,5vw,32px);
+}
+
+p{
+font-size:clamp(14px,4vw,16px);
+}
+
+.btn:hover{
+background:#08d9d6;
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<!-- floating photo particles -->
+<div class="particles">
+<img src="senior1.jpeg">
+<img src="your-photo.jpg">
+<img src="senior1.jpeg">
+<img src="your-photo.jpg">
+<img src="senior1.jpeg">
+<img src="your-photo.jpg">
+</div>
+
+<div class="card">
+
+<h1>🎓 Senior Farewell 2026 🎓</h1>
+
+<img class="main-photo" src="senior1.jpeg">
+
+<div class="typing" id="typing"></div>
+
+<div class="details">
+“You came as juniors, you leave as memories.<br>
+Let’s celebrate the journey, the laughter, and the bond forever.”
+</div>
+
+<button class="btn" onclick="goToInvitation()">
+Open Invitation
+</button>
+
+<script>
+function goToInvitation(){
+
+// 🎊 BIG BOOM CONFETTI
+confetti({
+particleCount: 200,
+spread: 120,
+origin: { y: 0.6 }
+});
+
+// second burst for extra effect
+setTimeout(() => {
+confetti({
+particleCount: 120,
+spread: 160,
+origin: { y: 0.6 }
+});
+}, 300);
+
+// redirect after explosion
+setTimeout(() => {
+window.location.href = "invitation.html";
+}, 1200);
+
+}
+</script>
+
+</div>
+
+<script>
+// typing animation
+const text = "Hey Risuk Join us for an unforgettable farewell night ✨";
+let i = 0;
+
+function typing(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,60);
+}
+}
+typing();
+</script>
+
+</body>
+</html>
